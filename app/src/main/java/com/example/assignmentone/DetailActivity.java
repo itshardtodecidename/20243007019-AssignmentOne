@@ -1,24 +1,40 @@
 package com.example.assignmentone;
 
 import android.os.Bundle;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class DetailActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_detail);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        int index = getIntent().getIntExtra("index", 0);
+
+        String[] images = getResources().getStringArray(R.array.string_array_images);
+        String[] titles = getResources().getStringArray(R.array.string_array_titles);
+        String[] contents = getResources().getStringArray(R.array.string_array_content);
+
+        String imageName = images[index].trim();
+        String title = titles[index].trim();
+        String content = contents[index].trim();
+
+        int imageId = getResources().getIdentifier(imageName, "drawable", getPackageName());
+
+        ImageView icon = findViewById(R.id.detail_icon);
+        icon.setImageResource(imageId);
+
+        TextView headerTitle = findViewById(R.id.detail_header_title);
+        headerTitle.setText(title);
+
+        TextView detailTitle = findViewById(R.id.detail_title);
+        detailTitle.setText(title);
+
+        TextView detailContent = findViewById(R.id.detail_content);
+        detailContent.setText(content);
     }
 }
